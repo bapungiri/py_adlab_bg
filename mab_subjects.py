@@ -166,6 +166,11 @@ class Unstruc(AnimalGroup):
                     "2026-11-03T18:00",
                     "escaped from box .20 (chewed water tubing, power cable)",
                 ),
+                (
+                    "2026-12-04T18:30",
+                    "2026-12-07T14:49",
+                    "bias correction (fixed 0.8 left / 0.2 right)",
+                ),
             ),
         ),
         # ............

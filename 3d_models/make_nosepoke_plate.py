@@ -99,13 +99,51 @@ def hole_centre(loop):
     return np.array([cx, cy]), math.sqrt(k + cx * cx + cy * cy)
 
 
+def enlarge_slots(loop, centre, radius, wider, deeper):
+    """Make each sensor slot 'wider' mm wider (pocket and neck, split evenly
+    between the two sides) and push its back wall 'deeper' mm further out. In
+    the sketch each slot is 6 vertices outside the hole circle: neck corner,
+    pocket inner corner, two pocket outer corners, pocket inner corner, neck
+    corner. The pocket is ~4.55 mm wide and ~1.55 mm deep as drawn."""
+
+    p = np.array(loop, dtype=float)
+    out = np.hypot(*(p - centre).T) > radius + 0.3  # slot corners are >= ~10.6 mm out, the arc <= ~10.05
+    idx = np.flatnonzero(out)
+    # group consecutive outside vertices (the loop may start inside a slot)
+    groups, cur = [], [idx[0]]
+    for i in idx[1:]:
+        if i == cur[-1] + 1:
+            cur.append(i)
+        else:
+            groups.append(cur)
+            cur = [i]
+    groups.append(cur)
+    if len(groups) > 2 and groups[0][0] == 0 and groups[-1][-1] == len(p) - 1:
+        groups[0] = groups.pop() + groups[0]
+    if len(groups) != 2 or any(len(g) != 6 for g in groups):
+        sys.exit("unexpected slot shape: %s" % [len(g) for g in groups])
+    for g in groups:
+        q = p[g]
+        o1, o2 = q[2], q[3]  # pocket back wall
+        v_hat = (o2 - o1) / np.linalg.norm(o2 - o1)
+        u_hat = np.array([-v_hat[1], v_hat[0]])
+        if np.dot((o1 + o2) / 2 - centre, u_hat) < 0:
+            u_hat = -u_hat
+        v = (q - centre) @ v_hat
+        v_mid = v[1:5].mean()  # pocket centre line
+        q = q + np.outer(np.sign(v - v_mid) * wider / 2, v_hat)
+        q[2:4] += deeper * u_hat
+        p[g] = q
+    return p
+
+
 def rotate(loop, centre, deg):
     t = math.radians(deg)
     rot = np.array([[math.cos(t), -math.sin(t)], [math.sin(t), math.cos(t)]])
     return (np.asarray(loop) - centre) @ rot.T + centre
 
 
-def build(tilt, thickness):
+def build(tilt, thickness, slot_wider=0.0, slot_deeper=0.0, out=None):
     import manifold3d as m3d
 
     data = json.loads(OUTLINE.read_text())
@@ -114,6 +152,8 @@ def build(tilt, thickness):
     cut = []
     for loop in data["holes"]:
         centre, radius = hole_centre(loop)
+        if slot_wider or slot_deeper:
+            loop = enlarge_slots(loop, centre, radius, slot_wider, slot_deeper)
         # mirrored: left port clockwise (bottom slot leans left), right anticlockwise
         deg = -tilt if centre[0] < plate_mid else tilt
         cut.append(rotate(loop, centre, deg))
@@ -136,7 +176,7 @@ def build(tilt, thickness):
     mesh = solid.to_mesh()
     verts = np.asarray(mesh.vert_properties)[:, :3]
     tris = np.asarray(mesh.tri_verts)
-    out = HERE / ("nosepoke_plate_t%g_tilt%g.stl" % (thickness, tilt))
+    out = Path(out) if out else HERE / ("nosepoke_plate_t%g_tilt%g.stl" % (thickness, tilt))
     write_binary_stl(out, verts[tris])
     bb = solid.bounding_box()
     print("%s: %d triangles, %.1f x %.1f x %.1f mm, volume %.2f cm3, genus %d"
@@ -164,8 +204,11 @@ if __name__ == "__main__":
     bd = sub.add_parser("build")
     bd.add_argument("--tilt", type=float, default=30.0, help="sensor slots, degrees off vertical")
     bd.add_argument("--thickness", type=float, default=6.0, help="plate thickness, mm")
+    bd.add_argument("--slot-wider", type=float, default=0.0, help="extra sensor slot width, mm (both sides together)")
+    bd.add_argument("--slot-deeper", type=float, default=0.0, help="extra sensor slot depth, mm")
+    bd.add_argument("--out", help="output STL path (default nosepoke_plate_t<thickness>_tilt<tilt>.stl)")
     args = ap.parse_args()
     if args.step == "extract":
         extract(args.dxf)
     else:
-        build(args.tilt, args.thickness)
+        build(args.tilt, args.thickness, args.slot_wider, args.slot_deeper, args.out)
