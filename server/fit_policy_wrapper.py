@@ -484,6 +484,22 @@ PRESETS = {
         save_name="fit_qlearn_sticky_p9505",
         require_expert=False,
     ),
+    # 6-param Qlearn and MVTForagerKappaKernel on 9505, with the same settings and
+    # expertise trimming as sticky_b1_p8020_intact / mvtkappakernel_p8020_intact.
+    "sticky_b1_p9505": dict(
+        LBFGS_STICKY_BETA1,
+        exps=lambda: mab_subjects.unstruc.p9505_good_intact_sess
+        + mab_subjects.struc.p9505_good_intact_sess,
+        save_name="fit_qlearn_sticky_b1_p9505",
+        require_expert=True,
+    ),
+    "mvtkappakernel_p9505": dict(
+        LBFGS_MVT_KAPPA_KERNEL,
+        exps=lambda: mab_subjects.unstruc.p9505_good_intact_sess
+        + mab_subjects.struc.p9505_good_intact_sess,
+        save_name="fit_mvtforagerkappakernel_p9505",
+        require_expert=True,
+    ),
     # Qlearn2Regime on the same sessions and trimming as the sticky presets.
     "q2r_p8020_intact": dict(
         LBFGS_Q2R,
