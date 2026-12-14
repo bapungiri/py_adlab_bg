@@ -3,7 +3,7 @@
 # usage: sbatch --dependency=afterok:<array job id> job_fit_policy_merge.slurm <preset> <array job id>
 #SBATCH --job-name=FitMerge
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=4G
+#SBATCH --mem=1G             # imports + concat only (seconds)
 #SBATCH --time=01:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
