@@ -614,9 +614,18 @@ parser.add_argument(
     "--count", action="store_true", help="print the number of sessions and exit"
 )
 parser.add_argument(
+    "--list", action="store_true", help="print 'task_index name' per session and exit"
+)
+parser.add_argument(
     "--allow-missing",
     action="store_true",
     help="with --merge: save even if some sessions have no partial (they are listed)",
+)
+parser.add_argument(
+    "--pool-latest",
+    action="store_true",
+    help="with --merge: add the partials to the latest saved version of the preset's "
+    "GroupData (an animal in both keeps the new fit); for array runs of a subset of tasks",
 )
 args = parser.parse_args()
 
@@ -626,6 +635,10 @@ SAVE_NAME = PRESET["save_name"]
 FIT_KWARGS = dict(PRESET["fit_kwargs"])
 if args.count:
     print(len(EXPS))
+    sys.exit(0)
+if args.list:
+    for i, e in enumerate(EXPS):
+        print(i, e.sub_name)
     sys.exit(0)
 
 FILTER_BY_DATETIME = True  # legacy 30-day rule, only when require_expert is None
@@ -649,13 +662,20 @@ if args.merge is not None:
     run_dir = PARTIALS_DIR / args.merge
     files = sorted(run_dir.glob("*.pkl"))
     done = {int(f.name.split("_", 1)[0]) for f in files}
+    params_df = pd.concat([pd.read_pickle(f) for f in files], ignore_index=True)
+    if args.pool_latest:
+        old = getattr(mab_subjects.GroupData(), SAVE_NAME).latest
+        old = old[~old["name"].isin(params_df["name"].unique())]
+        print(f"Pooling with the latest {SAVE_NAME}: keeps {sorted(old['name'].unique())}")
+        have = set(old["name"]) | set(params_df["name"])
+        done |= {i for i, e in enumerate(EXPS) if e.sub_name in have}
+        params_df = pd.concat([old, params_df], ignore_index=True)
     missing = sorted(set(range(len(EXPS))) - done)
     if missing:
         names = [EXPS[i].sub_name for i in missing]
         if not args.allow_missing:
             sys.exit(f"Not merging {run_dir}: missing tasks {missing} ({names})")
         print(f"Merging without missing tasks {missing} ({names})")
-    params_df = pd.concat([pd.read_pickle(f) for f in files], ignore_index=True)
     print(f"Merging {len(files)} partials from {run_dir} -> {SAVE_NAME}")
     save_groupdata(params_df)
     sys.exit(0)

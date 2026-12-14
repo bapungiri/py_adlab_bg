@@ -43,19 +43,19 @@ class Struc(AnimalGroup):
         Animal("BGF7", Datasets.BG.P9505_intact, "female"),
         Animal("BGF8", Datasets.BG.P9505_intact, "female"),
         Animal("BGM10", Datasets.BG.P9505_intact, "male"),
-        # BGF11 still out: nothing usable until sessions from 2026-11-03 on
-        # Animal(
-        #     "BGF11",
-        #     Datasets.BG.P9505_intact,
-        #     "female",
-        #     exclude=(
-        #         (
-        #             "2026-09-21T00:00",
-        #             "2026-11-03T18:00",
-        #             "box .11 right nosepoke sensor faulty (stuck 'in'); fixed 2026-11-03",
-        #         ),
-        #     ),
-        # ),
+        Animal(
+            "BGF11",
+            Datasets.BG.P9505_intact,
+            "female",
+            exclude=(
+                (
+                    "2026-09-21T00:00",
+                    "2026-11-03T18:00",
+                    "box .11 right nosepoke sensor faulty (stuck 'in'); fixed 2026-11-03",
+                ),
+            ),
+        ),
+        Animal("BGF13", Datasets.BG.P9505_intact, "female"),
         # ............
         Animal("BGM1", Datasets.BG.P8020_intact, "male"),
         Animal("BGF0", Datasets.BG.P8020_intact, "female"),
@@ -154,8 +154,10 @@ class Unstruc(AnimalGroup):
         # --- Anirudh's dataset (AS) ---
         # Excluded -- bad data / environment changed post-lesion: Grump, Brat, Gronckle2
         # --- BG dataset ---
-        Animal("BGM8", Datasets.BG.P9505_intact, "male"),
+        # BGM8 drifts to port 1 from late Oct 2026 (P(port1) 0.92, sensitivity 0.10 by Dec)
+        Animal("BGM8", Datasets.BG.P9505_intact, "male", quality="biased"),
         Animal("BGM9", Datasets.BG.P9505_intact, "male"),
+        Animal("BGM11", Datasets.BG.P9505_intact, "male"),
         Animal(
             "BGF9",
             Datasets.BG.P9505_intact,
