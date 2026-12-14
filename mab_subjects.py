@@ -154,8 +154,8 @@ class Unstruc(AnimalGroup):
         # --- Anirudh's dataset (AS) ---
         # Excluded -- bad data / environment changed post-lesion: Grump, Brat, Gronckle2
         # --- BG dataset ---
-        # BGM8 drifts to port 1 from late Oct 2026 (P(port1) 0.92, sensitivity 0.10 by Dec)
-        Animal("BGM8", Datasets.BG.P9505_intact, "male", quality="biased"),
+        # BGM8 drifts toward port 1 from late Oct 2026 (P(port1) 0.92, sensitivity 0.10 by Dec) but still learns within blocks
+        Animal("BGM8", Datasets.BG.P9505_intact, "male"),
         Animal("BGM9", Datasets.BG.P9505_intact, "male"),
         Animal("BGM11", Datasets.BG.P9505_intact, "male"),
         Animal(
