@@ -26,6 +26,7 @@ from banditpy.models.policy import (
     QlearnAdaptiveLR,
     QlearnAdaptiveBeta,
     QlearnDynamicSticky,
+    DiffusionSwitch,
 )
 from banditpy.utils.probs import generate_probs_2arm
 from banditpy.models.optim import LBFGSOptimizer, OptunaOptimizer
@@ -59,6 +60,7 @@ POLICY_REGISTRY = {
     "QlearnAdaptiveLR": QlearnAdaptiveLR,
     "QlearnAdaptiveBeta": QlearnAdaptiveBeta,
     "QlearnDynamicSticky": QlearnDynamicSticky,
+    "DiffusionSwitch": DiffusionSwitch,
 }
 
 
