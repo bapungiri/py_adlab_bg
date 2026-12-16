@@ -89,6 +89,7 @@ class GroupData:
         fit_MoARegime_policy_combinations: VersionedAccessor
         fit_Qlearn2Regime_policy_combinations: VersionedAccessor
         fit_bayesforager_p8020_intact: VersionedAccessor
+        fit_diffusionswitch_p8020_intact: VersionedAccessor
         fit_multi_policy: VersionedAccessor
         fit_multi_policy_combinations: VersionedAccessor
         fit_multi_policy_lesion: VersionedAccessor
@@ -97,6 +98,7 @@ class GroupData:
         fit_mvtforager_r0fixed_p8020_intact: VersionedAccessor
         fit_mvtforagerkappa_p8020_intact: VersionedAccessor
         fit_mvtforagerkappakernel_p8020_intact: VersionedAccessor
+        fit_mvtforagerkappakernel_p9505: VersionedAccessor
         fit_mvtforagerkappakerneloutcome_p8020_intact: VersionedAccessor
         fit_mvtforagerkappasticky_p8020_intact: VersionedAccessor
         fit_mvtforagerkernelnorho_p8020_intact: VersionedAccessor
@@ -122,6 +124,7 @@ class GroupData:
         fit_qlearn_policy: VersionedAccessor
         fit_qlearn_sticky_b1_h0_p8020_intact: VersionedAccessor
         fit_qlearn_sticky_b1_p8020_intact: VersionedAccessor
+        fit_qlearn_sticky_b1_p9505: VersionedAccessor
         fit_qlearn_sticky_decay_p8020_intact: VersionedAccessor
         fit_qlearn_sticky_dependent_p8020_intact: VersionedAccessor
         fit_qlearn_sticky_dependent_p8020_lesion_OFC: VersionedAccessor
@@ -155,6 +158,7 @@ class GroupData:
         nll_history_rnn_fit: VersionedAccessor
         optimizer_benchmark_qlearn: VersionedAccessor
         param_recovery_bayesforager_bayes: VersionedAccessor
+        param_recovery_diffusionswitch_win3to5: VersionedAccessor
         param_recovery_mvtforager_r0fixed_win3to5_r0fixed: VersionedAccessor
         param_recovery_mvtforager_sticky_win3to5_animalrange: VersionedAccessor
         param_recovery_mvtforager_stickyr0fixed_trace: VersionedAccessor

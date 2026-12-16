@@ -9,6 +9,8 @@
 - [ ] Check BGM9 on the rig: 100% port-1 choices in its last 3 days (possible port-2 sensor issue). Excluded from the 9505 fit plot in `mab_model_analysis.ipynb`.
 
 ## Next
+- [ ] RNNs trained on animal choices, pooling animals within a cohort (structured / unstructured) to learn a common cohort strategy, not one network per animal. Include tiny RNNs (1–4 units, as in Ji-An, Benna & Mattar) alongside larger networks.
+- [ ] Hybrid cognitive RNN (cognitive model with an RNN module replacing or augmenting one component, as in Eckstein, Summerfield, Daw & Miller's hybrid neural-cognitive models) trained on animal choices, per cohort, to find what the Qlearn / MVTForager models miss.
 - [ ] Fill gaps and conflicts in `records/` found during the 2026-10-22 migration:
   - Task end dates for BGF1, BGM3, BGM5 (their boxes were reused by BGF6, BGM8, BGF10), start dates for BGF8/BGF9/BGM10/BGF11, and `8020_short` dates of BGM5/BGF4.
   - BGM7 and BGF7 both listed on 10.36.22.15 from 2026-06-14.
