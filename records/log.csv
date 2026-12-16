@@ -155,3 +155,13 @@ timestamp,animal_id,category,note,hardware_test
 2026-12-11,BGF8,housing,"Moved from OpCon box .19 to the holding room for box maintenance (all females moved together).",
 2026-12-11,BGF9,housing,"Moved from OpCon box .20 to the holding room for box maintenance (all females moved together).",
 2026-12-11,BGF12,housing,"Moved from OpCon box .22 to the holding room for box maintenance (all females moved together).",
+2026-12-12 16:43,BGM10,hardware,"Box .21: no sessions and no water from 10 Dec 19:24 to 12 Dec 16:43 (~45 h; last box water 96 pulses on 10 Dec). At 19:24:14 on 10 Dec the Teensy clock jumped 2^32 ms (4,294,967 s) ahead to 29 Jan 2027, ending the 19:00 session; the hourly NTP sync reset the clock but every alarm stayed scheduled for 2027. Cause: TimeLib now() called from the lick/poke interrupts (via ReportData), racing the main loop now(); .21 lick chatter made it likely. Redeployed 16:43 (alarms re-armed); interrupt-safe timestamp fix (safeNow) deployed to .21 at 16:53. Water by hand needed.",NotTested
+2026-12-12 16:30,BGM10,husbandry,"Water given by hand after the .21 no-water incident (~45 h without box water).",
+2026-12-12,BGF11,housing,"Returned from the holding room to OpCon box .11.",
+2026-12-12,BGF13,housing,"Returned from the holding room to OpCon box .15.",
+2026-12-12,BGF10,housing,"Returned from the holding room to OpCon box .16.",
+2026-12-12,BGF8,housing,"Returned from the holding room to OpCon box .19.",
+2026-12-12,BGF9,housing,"Returned from the holding room to OpCon box .20.",
+2026-12-12,BGF12,housing,"Returned from the holding room to OpCon box .22.",
+2026-12-12,BGF0,housing,"Not returned to box .13 after maintenance; kept out for perfusion (mPFC lesion_post). Box .13 empty.",
+2026-12-12,BGM6,housing,"Removed from OpCon box .17 to prepare for perfusion (mPFC lesion_post). Box .17 empty.",
