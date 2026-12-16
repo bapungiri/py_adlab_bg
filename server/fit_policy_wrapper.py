@@ -28,6 +28,7 @@ from banditpy.models.policy import (
     # ThompsonShared,
     ThompsonSticky,
     DiffusionSwitch,
+    RaceLBA,
     # BayesianUCB,
     StaticBeta,
 )
@@ -271,6 +272,8 @@ LBFGS_MVT_SATIETY = dict(LBFGS_STICKY_DECAY, policies=[MVTForagerSatiety])
 # Stay/switch as a drift-diffusion process across trials: evidence x (miss +w_miss, reward -w_rew,
 # retention lam, noise inside x) switches at bound theta (w_miss, w_rew, lam, theta; NoBeta).
 LBFGS_DIFFUSION_SWITCH = dict(LBFGS_STICKY_DECAY, policies=[DiffusionSwitch])
+# Qlearn values (as the 6-parameter Qlearn) read out by a linear ballistic race.
+LBFGS_RACE_LBA = dict(LBFGS_STICKY_DECAY, policies=[RaceLBA])
 LBFGS_ADAPTLR = dict(LBFGS_STICKY_DECAY, policies=[QlearnAdaptiveLRSticky])
 LBFGS_ADAPTBETA = dict(LBFGS_STICKY_DECAY, policies=[QlearnAdaptiveBetaSticky])
 LBFGS_DYNSTICKY = dict(LBFGS_STICKY_DECAY, policies=[QlearnDynamicStickyFit])
@@ -419,6 +422,13 @@ PRESETS = {
         exps=lambda: mab_subjects.unstruc.p8020_good_intact_sess
         + mab_subjects.struc.p8020_good_intact_sess,
         save_name="fit_diffusionswitch_p8020_intact",
+        require_expert=True,
+    ),
+    "racelba_p8020_intact": dict(
+        LBFGS_RACE_LBA,
+        exps=lambda: mab_subjects.unstruc.p8020_good_intact_sess
+        + mab_subjects.struc.p8020_good_intact_sess,
+        save_name="fit_racelba_p8020_intact",
         require_expert=True,
     ),
     "mvtkappakernel_p8020_intact": dict(

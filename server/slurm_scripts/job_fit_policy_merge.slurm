@@ -3,7 +3,7 @@
 # usage: sbatch --dependency=afterok:<array job id> job_fit_policy_merge.slurm <preset> <array job id>
 #SBATCH --job-name=FitMerge
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=1G             # imports + concat only (seconds)
+#SBATCH --mem=3G             # imports + concat (1G was OOM-killed merging 19 DiffusionSwitch partials)
 #SBATCH --time=01:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
