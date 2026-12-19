@@ -62,6 +62,16 @@ def QlearnStickyBeta1():
     return policy
 
 
+def QlearnStickyBeta1NoCF():
+    """QlearnStickyBeta1 without counterfactual updates: alpha_u fixed at 0, so the
+    unchosen value never changes. Five params (alpha_c, bias, alpha_h, sticky, beta);
+    nested in QlearnStickyBeta1 (alpha_u = 0), same bounds."""
+    policy = QlearnStickyBeta1()
+    policy.params.alpha_u.default = 0.0
+    policy.params.alpha_u.disable()
+    return policy
+
+
 def QlearnStickyBeta1H0():
     """QlearnStickyBeta1 with the choice trace reset to h = 0 instead of 0.5 at each window
     start (QlearnH0); same six params and bounds, so it compares directly with sticky_b1."""
@@ -250,6 +260,7 @@ LBFGS_STICKY_DECAY = dict(
 )
 # Same 24 starts for the models compared with sticky + decay.
 LBFGS_STICKY_BETA1 = dict(LBFGS_STICKY_DECAY, policies=[QlearnStickyBeta1])
+LBFGS_STICKY_BETA1_NOCF = dict(LBFGS_STICKY_DECAY, policies=[QlearnStickyBeta1NoCF])
 LBFGS_STICKY_BETA1_H0 = dict(LBFGS_STICKY_DECAY, policies=[QlearnStickyBeta1H0])
 LBFGS_COST = dict(LBFGS_STICKY_DECAY, policies=[QlearnCostSticky])
 # Stay/leave forager, all six params (alpha_l, alpha_rho, beta, gamma, r0, rho0).
@@ -337,6 +348,14 @@ PRESETS = {
         exps=lambda: mab_subjects.unstruc.p8020_good_intact_sess
         + mab_subjects.struc.p8020_good_intact_sess,
         save_name="fit_qlearn_sticky_b1_p8020_intact",
+        require_expert=True,
+    ),
+    # As sticky_b1_p8020_intact without counterfactual updates (alpha_u = 0): 5 params.
+    "sticky_b1_nocf_p8020_intact": dict(
+        LBFGS_STICKY_BETA1_NOCF,
+        exps=lambda: mab_subjects.unstruc.p8020_good_intact_sess
+        + mab_subjects.struc.p8020_good_intact_sess,
+        save_name="fit_qlearn_sticky_b1_nocf_p8020_intact",
         require_expert=True,
     ),
     # As sticky_b1_p8020_intact, with the choice trace reset to h = 0 at each window start.
