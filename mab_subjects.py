@@ -195,6 +195,19 @@ class Unstruc(AnimalGroup):
         ),
         Animal("BGF5", Datasets.BG.P8020_intact, "female"),
         Animal("BGM7", Datasets.BG.P8020_intact, "male"),
+        Animal(
+            "BGF12",
+            Datasets.BG.P8020_intact,
+            "female",
+            exclude=(
+                (
+                    "2026-10-29T00:00",
+                    "2026-11-02T11:31",
+                    "box .22 nosepoke pins swapped (port 1 = right) until 2026-11-02 11:31",
+                ),
+            ),
+        ),
+        Animal("BGM12", Datasets.BG.P8020_intact, "male"),
         Animal("BGF2", Datasets.BG.P8020_lesion_mPFC_post, "female"),
         Animal("BGF5", Datasets.BG.P8020_lesion_mPFC_post, "female"),
         Animal(
