@@ -123,6 +123,7 @@ class GroupData:
         fit_qlearn_per_prob: VersionedAccessor
         fit_qlearn_policy: VersionedAccessor
         fit_qlearn_sticky_b1_h0_p8020_intact: VersionedAccessor
+        fit_qlearn_sticky_b1_nocf_p8020_intact: VersionedAccessor
         fit_qlearn_sticky_b1_p8020_intact: VersionedAccessor
         fit_qlearn_sticky_b1_p9505: VersionedAccessor
         fit_qlearn_sticky_decay_p8020_intact: VersionedAccessor
@@ -137,6 +138,8 @@ class GroupData:
         fit_qlearnadaptivelr_p8020_intact: VersionedAccessor
         fit_qlearncost_p8020_intact: VersionedAccessor
         fit_qlearndynamicsticky_p8020_intact: VersionedAccessor
+        fit_racelba_p8020_intact: VersionedAccessor
+        fit_rnn_pooled_p8020_intact_N48: VersionedAccessor
         fit_si: VersionedAccessor
         fit_si2: VersionedAccessor
         fit_si_sim: VersionedAccessor

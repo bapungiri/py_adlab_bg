@@ -30,3 +30,5 @@ Felix,,,,,,,,,,,Only appears in the log (2026-09-12); details unknown
 BGF12,F,2026-07-16,BG,unstruc,8020,10.36.22.22,2026-10-29,,,,
 BGF13,F,2026-07-20,BG,struc,9505,10.36.22.15,2026-11-18,,,,
 BGM12,M,2026-09-21,BG,unstruc,8020,10.36.22.12,2026-11-23,,,,Planned for mPFC lesion
+BGM14,M,,BG,struc,9505,10.36.22.13,2026-12-17,,,,"New animal; training from stage 0"
+BGM13,M,,BG,unstruc,9505,10.36.22.17,2026-12-17,,,,"New animal; training from stage 0"

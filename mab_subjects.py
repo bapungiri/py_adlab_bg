@@ -42,7 +42,19 @@ class Struc(AnimalGroup):
         # --- BG dataset ---
         Animal("BGF7", Datasets.BG.P9505_intact, "female"),
         Animal("BGF8", Datasets.BG.P9505_intact, "female"),
-        Animal("BGM10", Datasets.BG.P9505_intact, "male"),
+        Animal(
+            "BGM10",
+            Datasets.BG.P9505_intact,
+            "male",
+            exclude=(
+                (
+                    "2026-12-21T00:00",
+                    "2026-12-27T00:00",
+                    "box .21 valve closed 21 Dec, then lick sensor on wrong pin (no rewards) until "
+                    "26 Dec 15:26; hand-given free water 26 Dec",
+                ),
+            ),
+        ),
         Animal(
             "BGF11",
             Datasets.BG.P9505_intact,

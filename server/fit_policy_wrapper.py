@@ -507,6 +507,15 @@ PRESETS = {
         save_name="fit_qlearn_sticky_p8020_lesion_mPFC",
         require_expert=False,
     ),
+    # As sticky_p8020_lesion_mPFC with the sticky_b1_p8020_intact model (beta in [1, 10]),
+    # so the lesion fits pair with the 21-rat intact fits.
+    "sticky_b1_p8020_lesion_mPFC": dict(
+        LBFGS_STICKY_BETA1,
+        exps=lambda: mab_subjects.unstruc.p8020_lesion_mPFC_post_sess
+        + mab_subjects.struc.p8020_lesion_mPFC_post_sess,
+        save_name="fit_qlearn_sticky_b1_p8020_lesion_mPFC",
+        require_expert=False,
+    ),
     # OFC lesion (post) sessions only, kept whole; intact baselines are in
     # sticky_p8020_intact.
     "sticky_p8020_lesion_OFC": dict(

@@ -79,3 +79,7 @@
 [2026-12-13 17:33:17] rebuild dry_run=False triggered_by=lesion8020 rebuilt=1 failed=0
 [2026-12-13 17:33:38] rebuild dry_run=False triggered_by=lesion8020 rebuilt=1 failed=0
 [2026-12-13 17:33:47] rebuild dry_run=False triggered_by=lesion8020 rebuilt=1 failed=0
+[2026-12-21 13:21:47] pull dry_run=False triggered_by=manual copied_files=118 copied_bytes=145301631 ok=True
+[2026-12-21 13:21:55] rebuild dry_run=False triggered_by=manual rebuilt=1 failed=0
+[2026-12-21 13:21:56] pull dry_run=False triggered_by=manual copied_files=58 copied_bytes=81814864 ok=True
+[2026-12-21 13:22:00] rebuild dry_run=False triggered_by=manual rebuilt=1 failed=0

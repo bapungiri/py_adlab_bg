@@ -21,3 +21,4 @@
 [2026-12-09 14:46:57] push-csv dry_run=False triggered_by=paradigm9505 files_transferred=74 bytes_transferred=69,210,614 rc=0
 [2026-12-13 17:39:42] push-csv dry_run=False triggered_by=preflight-sbatch files_transferred=173 bytes_transferred=90,120,550 rc=0
 [2026-12-14 12:16:59] push-csv dry_run=False triggered_by=preflight-sbatch files_transferred=0 bytes_transferred=0 rc=0
+[2026-12-21 13:33:08] push-csv dry_run=False triggered_by=manual files_transferred=90 bytes_transferred=14,204,775 rc=0

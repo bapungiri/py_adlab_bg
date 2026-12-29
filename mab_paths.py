@@ -14,6 +14,8 @@ class FigPath:
     fellowships: Path = base / "fellowships"
     abstracts: Path = base / "abstracts"
     india_alliance: Path = base / "india_alliance"
+    csri_pdf: Path = base / "csri_pdf"
+    pratiksha: Path = base / "pratiksha"
     pk: Path = base / "pk"
     presentations: Path = base / "presentations"
 
