@@ -1,0 +1,125 @@
+** Drc report for tetrode_plater.kicad_pcb **
+** Created on 2026-12-31T18:40:35+0530 **
+
+** Found 48 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 100.0000 mm): Segment on Edge.Cuts
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(177.0000 mm, 111.1200 mm): Reference field of C48
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(179.8500 mm, 108.3900 mm): Segment of PS1 on F.Silkscreen
+    @(184.6000 mm, 108.3200 mm): Reference field of C46
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(179.8500 mm, 102.1500 mm): Segment of PS1 on F.Silkscreen
+    @(180.8000 mm, 108.3200 mm): Reference field of C45
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(179.8500 mm, 108.3900 mm): Segment of PS1 on F.Silkscreen
+    @(180.8000 mm, 108.3200 mm): Reference field of C45
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(179.8500 mm, 108.3900 mm): Segment of PS1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(196.0000 mm, 108.5000 mm): Reference field of U16
+    @(179.8500 mm, 108.3900 mm): Segment of PS1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(188.4000 mm, 108.3200 mm): Reference field of C47
+    @(179.8500 mm, 108.3900 mm): Segment of PS1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(199.5900 mm, 102.1500 mm): Segment of PS1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(177.0000 mm, 111.1200 mm): Reference field of C48
+    @(176.7387 mm, 110.7350 mm): Segment of C44 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.4000 mm, 125.5700 mm): Reference field of C29
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(163.2594 mm, 126.4900 mm): Segment of C29 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(132.4000 mm, 125.8000 mm): Segment of J1 on B.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

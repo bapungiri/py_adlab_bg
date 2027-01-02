@@ -1,0 +1,17 @@
+ERC report (2026-12-31T18:30:31+0530, Encoding UTF8)
+
+***** Sheet /
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(369.57 mm, 181.61 mm): Symbol U9 Pin 10 [S7, Bidirectional, Line]
+    @(168.91 mm, 364.49 mm): Symbol PS1 Pin 5 [0V, Power output, Line]
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(369.57 mm, 184.15 mm): Symbol U9 Pin 9 [S8, Bidirectional, Line]
+    @(168.91 mm, 364.49 mm): Symbol PS1 Pin 5 [0V, Power output, Line]
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(928.37 mm, 173.99 mm): Symbol U10 Pin 7 [S4, Bidirectional, Line]
+    @(168.91 mm, 364.49 mm): Symbol PS1 Pin 5 [0V, Power output, Line]
+
+ ** ERC messages: 3  Errors 0  Warnings 3

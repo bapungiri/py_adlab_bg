@@ -4,6 +4,11 @@ Pin groups come from 'rat_64ch_eib/even more custom 64ch eib.kicad_pcb'. The
 script re-reads that board and fails if any wire is not on the expected pin.
 Wire 0 is the innermost hole, wire 3 the outermost (silkscreen arrows point out).
 Hirose pin numbers are the EIB footprint's pad numbers.
+
+The plater muxes all 70 connector positions: position p goes to mux U((p-1)//8 + 1),
+input S((p-1)%8 + 1). The DF40 is not polarised, so two mating orientations exist:
+'normal' (EIB pin n on plater position n) and 'rotated' (EIB pin n on position
+n+35, wrapping at 70). Which one is real must be checked once by continuity.
 """
 import csv
 import re
@@ -41,12 +46,15 @@ rows = []
 for tt, (ref, pins) in TETRODES.items():
     for wire, pin in enumerate(pins):
         assert pads[ref][str(wire)] == pads["U12"][str(pin)], (tt, wire, pin)
-        ch = (tt - 1) * 4 + wire
-        rows.append([ch, tt, wire, ref, pin, f"MUX{ch // 16 + 1}", ch % 16 + 1])
+        row = [(tt - 1) * 4 + wire, tt, wire, ref, pin]
+        for pos in (pin, (pin + 34) % 70 + 1):  # normal, rotated
+            row += [pos, f"U{(pos - 1) // 8 + 1}", f"S{(pos - 1) % 8 + 1}"]
+        rows.append(row)
 assert len({r[4] for r in rows}) == 64
 
 with open(here / "channel_map.csv", "w", newline="") as fh:
     w = csv.writer(fh)
-    w.writerow("channel tetrode wire eib_ref hirose_pin mux mux_input".split())
+    w.writerow("channel tetrode wire eib_ref eib_pin normal_pos normal_mux normal_input "
+                "rotated_pos rotated_mux rotated_input".split())
     w.writerows(rows)
 print("64 channels verified against the EIB board file")
